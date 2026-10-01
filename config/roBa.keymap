@@ -319,25 +319,25 @@
         // 中は個々のキーとして送出、意図的に一拍置いて押した時だけコンボとして発火させる。
 
         Bluetooth_1 {
-            bindings = <&bt_mac>;
+            bindings = <&bt_macbook>;
             key-positions = <5 29>;
             require-prior-idle-ms = <200>;
         };
 
         Bluetooth_2 {
-            bindings = <&bt_ipad>;
+            bindings = <&bt_macmini>;
             key-positions = <6 29>;
             require-prior-idle-ms = <200>;
         };
 
         Bluetooth_3 {
-            bindings = <&bt_ipad_mini>;
+            bindings = <&bt_ipad>;
             key-positions = <7 29>;
             require-prior-idle-ms = <200>;
         };
 
         Bluetooth_4 {
-            bindings = <&bt_iphone>;
+            bindings = <&bt_ipad_mini>;
             key-positions = <8 29>;
             require-prior-idle-ms = <200>;
         };
@@ -701,36 +701,38 @@
         };
 
         // Bluetoothプロファイル切替＋デフォルトレイヤー切替を同時に行う。
-        // 2026-07: iPad Pro購入に伴い再編成。
-        // prof0=Mac(層0) / prof1=iPad Pro(層1) / prof2=iPad mini(層1) / prof3=iPhone(層2) / prof4=Windows(層3)。
-        // iPad Pro/iPad miniは共にiPadOS用の挙動(層1)を共有し、物理的なBluetoothプロファイル番号だけが異なる。
+        // 2026-10: Mac mini購入に伴い再編成。iPhoneはプロファイル割り当てから外した
+        // （iPhone用の層2は残してあるので、BLUETOOTH層の左側の&to 2で手動選択できる）。
+        // prof0=MacBook Pro(層0) / prof1=Mac mini(層0) / prof2=iPad Pro(層1) / prof3=iPad mini(層1) / prof4=Windows(層3)。
+        // MacBook Pro/Mac miniはmacOS用の挙動(層0)、iPad Pro/iPad miniはiPadOS用の挙動(層1)を共有し、
+        // 物理的なBluetoothプロファイル番号だけが異なる。
 
-        bt_mac: bt_mac {
+        bt_macbook: bt_macbook {
             compatible = "zmk,behavior-macro";
             #binding-cells = <0>;
             bindings = <&bt BT_SEL 0 &to 0>;
-            label = "BT_MAC";
+            label = "BT_MACBOOK";
+        };
+
+        bt_macmini: bt_macmini {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            bindings = <&bt BT_SEL 1 &to 0>;
+            label = "BT_MAC_MINI";
         };
 
         bt_ipad: bt_ipad {
             compatible = "zmk,behavior-macro";
             #binding-cells = <0>;
-            bindings = <&bt BT_SEL 1 &to 1>;
+            bindings = <&bt BT_SEL 2 &to 1>;
             label = "BT_IPAD_PRO";
         };
 
         bt_ipad_mini: bt_ipad_mini {
             compatible = "zmk,behavior-macro";
             #binding-cells = <0>;
-            bindings = <&bt BT_SEL 2 &to 1>;
+            bindings = <&bt BT_SEL 3 &to 1>;
             label = "BT_IPAD_MINI";
-        };
-
-        bt_iphone: bt_iphone {
-            compatible = "zmk,behavior-macro";
-            #binding-cells = <0>;
-            bindings = <&bt BT_SEL 3 &to 2>;
-            label = "BT_IPHONE";
         };
 
         bt_win: bt_win {
@@ -1340,7 +1342,7 @@
 
         BLUETOOTH {
             bindings = <
-&to 0   &to 1   &to 1   &to 2   &to 3                       &bt_mac  &bt_ipad  &bt_ipad_mini  &bt_iphone  &bt_win
+&to 0   &to 1   &to 1   &to 2   &to 3                       &bt_macbook  &bt_macmini  &bt_ipad  &bt_ipad_mini  &bt_win
 &trans  &trans  &trans  &trans  &trans  &trans      &trans  &trans   &trans    &trans         &trans      &trans
 &trans  &trans  &trans  &trans  &trans  &trans      &trans  &trans   &trans    &trans         &trans      &bt BT_CLR
 &trans  &trans  &trans  &trans  &trans  &trans      &trans  &trans                                        &bt BT_CLR_ALL
