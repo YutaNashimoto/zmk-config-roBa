@@ -574,6 +574,24 @@
             label = "IPAD_HOME";
         };
 
+        // 🌐+A: ドックを表示/非表示（Apple公式のiPadショートカット一覧に記載）。
+
+        ipad_dock: ipad_dock {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            wait-ms = <10>;
+            tap-ms = <10>;
+            bindings =
+                <&macro_press>,
+                <&kp GLOBE>,
+                <&macro_tap>,
+                <&kp A>,
+                <&macro_release>,
+                <&kp GLOBE>;
+
+            label = "IPAD_DOCK";
+        };
+
         // iPadOS ウィンドウ操作（Globe併用）。Macのウィンドウ分割の代替。
 
         ipad_tile_left: ipad_tile_left {
@@ -1232,7 +1250,7 @@
 
         SCROLL_ipad {
             bindings = <
-&trans  &notif_center  &ipad_home     &control_center  &trans                             &trans  &trans  &kp LG(LS(NUMBER_4))  &kp LG(LS(NUMBER_3))  &trans
+&trans  &notif_center  &none          &control_center  &trans                             &trans  &trans  &kp LG(LS(NUMBER_4))  &kp LG(LS(NUMBER_3))  &trans
 &trans  &split_left    &app_switcher  &split_right     &trans  &kp C_BRI_MAX      &trans  &trans  &trans  &notif_center         &control_center       &trans
 &trans  &trans         &trans         &trans           &trans  &kp C_BRI_MAX      &trans  &trans  &trans  &trans                &trans                &trans
 &trans  &trans         &trans         &trans           &trans  &trans             &trans  &trans                                                      &trans
@@ -1287,9 +1305,9 @@
 
         Desktop_Jesture_ipad {
             bindings = <
-&trans  &trans         &ipad_home     &app_switcher    &trans                          &notif_center  &app_switcher  &ipad_home     &control_center  &trans
-&trans  &split_left    &app_switcher  &split_right     &trans  &kp K_MUTE      &trans  &trans  &split_left    &app_switcher  &split_right     &trans
-&trans  &trans         &trans         &trans           &trans  &kp K_MUTE      &trans  &trans  &trans         &trans         &trans           &trans
+&trans  &trans         &none          &app_switcher    &trans                          &notif_center  &app_switcher  &none          &control_center  &trans
+&trans  &split_left    &app_switcher  &split_right     &trans  &kp K_MUTE      &trans  &ipad_dock      &split_left    &app_switcher  &split_right     &trans
+&trans  &trans         &trans         &trans           &trans  &kp K_MUTE      &ipad_home      &trans  &trans         &trans         &trans           &trans
 &trans  &trans         &trans         &trans           &trans  &trans          &trans  &trans                                                 &trans
             >;
 
