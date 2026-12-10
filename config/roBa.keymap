@@ -1287,7 +1287,7 @@
 
         Desktop_Jesture_ipad {
             bindings = <
-&trans  &notif_center  &ipad_home     &control_center  &trans                          &trans  &notif_center  &ipad_home     &control_center  &trans
+&trans  &trans         &ipad_home     &app_switcher    &trans                          &notif_center  &app_switcher  &ipad_home     &control_center  &trans
 &trans  &split_left    &app_switcher  &split_right     &trans  &kp K_MUTE      &trans  &trans  &split_left    &app_switcher  &split_right     &trans
 &trans  &trans         &trans         &trans           &trans  &kp K_MUTE      &trans  &trans  &trans         &trans         &trans           &trans
 &trans  &trans         &trans         &trans           &trans  &trans          &trans  &trans                                                 &trans
